@@ -1,0 +1,50 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# --- ROS 2 / colcon ---
+# Common build outputs
+build/
+install/
+log/
+
+# ROS bags / recordings
+*.bag
+*.bag.active
+*.db3
+metadata.yaml
+
+# --- Docker / Compose ---
+# Local env files (secrets/config)
+.env
+.env.*
+
+# Override files are typically local-only
+compose.override.yaml
+docker-compose.override.yml
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Logs / temp ---
+*.log
+*.tmp

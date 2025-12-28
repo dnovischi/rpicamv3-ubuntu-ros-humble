@@ -1,0 +1,25 @@
+services:
+  picam2-webstreamer:
+    container_name: picam2stream
+    image: dnovischi/humble-base-rpicamv3-imx708:v1.0.0
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+    ipc: host
+    volumes:
+      - /run/udev:/run/udev:ro
+    devices:
+      - /dev/video0:/dev/video0
+      - /dev/video1:/dev/video1
+      - /dev/media0:/dev/media0
+      - /dev/media1:/dev/media1
+      - /dev/media4:/dev/media4
+      - /dev/v4l-subdev0:/dev/v4l-subdev0
+      - /dev/v4l-subdev1:/dev/v4l-subdev1
+      - /dev/dma_heap:/dev/dma_heap
+    group_add:
+      - video
+    security_opt:
+      - seccomp=unconfined
+    environment:
+      PYTHONUNBUFFERED: "1"
